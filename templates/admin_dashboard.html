@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container" id="admin-dashboard-3d">
+    <div class="header-section">
+        <div class="profile-header glass-card interactive-card">
+            <div class="profile-info">
+                <h2>Admin <span class="gradient-text">Leaderboard</span></h2>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Ranking all users by their completed tasks
+                    percentage.</p>
+            </div>
+            <div class="progress-container">
+                <i class="fas fa-trophy"
+                    style="font-size: 3rem; color: #fbbf24; filter: drop-shadow(0 0 10px rgba(251,191,36,0.5));"></i>
+                <p class="progress-text" style="margin-top: 1rem;">Global Rankings</p>
+                <div style="margin-top: 1.5rem;">
+                    <a href="{{ url_for('logout') }}" class="btn-logout"
+                        style="padding: 0.5rem 1rem; display: inline-block;">
+                        <i class="fas fa-sign-out-alt"></i> Logout Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="leaderboard-container glass-card">
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>User Profile</th>
+                    <th>Stats</th>
+                    <th>Completion %</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr
+                    class="leaderboard-row {% if loop.index == 1 %}rank-1{% elif loop.index == 2 %}rank-2{% elif loop.index == 3 %}rank-3{% endif %} interactive-row">
+                    <td class="rank-col">
+                        {% if loop.index == 1 %}
+                        <span class="medal gold">🏆</span>
+                        {% elif loop.index == 2 %}
+                        <span class="medal silver">🥈</span>
+                        {% elif loop.index == 3 %}
+                        <span class="medal bronze">🥉</span>
+                        {% else %}
+                        #{{ loop.index }}
+                        {% endif %}
+                    </td>
+                    <td class="user-col">
+                        <div class="user-name">{{ user.name }}</div>
+                        <div class="user-blood">Blood: {{ user.blood_group }}</div>
+                    </td>
+                    <td class="stats-col">
+                        <span>{{ user.weight }}kg</span> • <span>{{ user.height }}cm</span>
+                    </td>
+                    <td class="progress-col">
+                        <div class="mini-progress-bar">
+                            <div class="mini-progress-fill {% if user.completion_percentage == 100 %}complete{% endif %}"
+                                style="width: {{ user.completion_percentage }}%;"></div>
+                        </div>
+                        <span class="percentage-text">{{ user.completion_percentage }}%</span>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not users %}
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-secondary);">No users
+                        found.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

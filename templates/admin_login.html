@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="login-container">
+    <div class="glass-card login-card">
+        <h2>Admin Portal</h2>
+        <p class="subtitle">Enter your credentials to access the leaderboard.</p>
+        
+        {% if error %}
+        <div style="color: #ef4444; margin-bottom: 1rem; text-align: center; background: rgba(239, 68, 68, 0.1); padding: 0.5rem; border-radius: 8px;">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <form method="POST" action="{{ url_for('admin_login') }}" class="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required placeholder="admin">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
+            </div>
+            
+            <button type="submit" class="btn-primary">Login to Admin</button>
+        </form>
+        <div style="margin-top: 1rem; text-align: center;">
+            <a href="{{ url_for('login') }}" style="color: var(--cyan); text-decoration: none; font-size: 0.9rem;">Back to User Login</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="login-container">
+    <div class="glass-card login-card">
+        <h2>Create Profile</h2>
+        <p class="subtitle">Enter your details to generate your Smart Fitness Plan.</p>
+        
+        <form method="POST" action="{{ url_for('login') }}" class="login-form">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" step="0.1" id="weight" name="weight" required placeholder="70.5">
+                </div>
+                
+                <div class="form-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" step="0.1" id="height" name="height" required placeholder="175">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="blood_group">Blood Group</label>
+                <select id="blood_group" name="blood_group" required>
+                    <option value="" disabled selected>Select your type</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-primary">Generate Plan</button>
+        </form>
+        <div style="margin-top: 1.5rem; text-align: center;">
+            <a href="{{ url_for('admin_login') }}" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text-secondary)'">Sign in as Admin <i class="fas fa-arrow-right" style="margin-left: 0.3rem;"></i></a>
+        </div>
+    </div>
+</div>
+{% endblock %}
